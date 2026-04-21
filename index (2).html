@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C.R DEALERS - Compramos tu carro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            max-width: 550px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: #1a1a1a;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .form-header h1 span {
+            color: #e74c3c;
+        }
+
+        .form-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .form-body {
+            padding: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        .btn-cotizar {
+            width: 100%;
+            padding: 15px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-cotizar:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .benefits {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .benefits div {
+            flex: 1;
+        }
+
+        .benefits span:first-child {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .benefits span:last-child {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .success-message {
+            background: #2ecc71;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .error-message {
+            background: #e74c3c;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .loading-message {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        @media (max-width: 480px) {
+            .form-body {
+                padding: 25px;
+            }
+            .form-header h1 {
+                font-size: 1.5rem;
+            }
+            .benefits {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>C.R <span>DEALERS</span></h1>
+            <h2>📄 Compramos tu carro</h2>
+            <p>Recibe una valoración inicial en 24 horas</p>
+        </div>
+
+        <div class="form-body">
+            <div id="successMessage" class="success-message">
+                ✅ ¡Solicitud enviada! Un asesor te contactará pronto.
+            </div>
+            <div id="errorMessage" class="error-message">
+                ❌ Error al enviar. Por favor intenta de nuevo.
+            </div>
+            <div id="loadingMessage" class="loading-message">
+                ⏳ Enviando solicitud... Por favor espera.
+            </div>
+
+            <form id="sellCarForm">
+                <div class="form-group">
+                    <label>🚗 Marca</label>
+                    <input type="text" id="marca" placeholder="Ej: Toyota, Honda, Ford, Chevrolet..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>📌 Modelo</label>
+                    <input type="text" id="modelo" placeholder="Ej: Corolla, Civic, Mustang, Onix..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>📅 Año</label>
+                    <select id="anio" required>
+                        <option value="">Selecciona el año</option>
+                        <option>2025</option><option>2024</option><option>2023</option><option>2022</option>
+                        <option>2021</option><option>2020</option><option>2019</option><option>2018</option>
+                        <option>2017</option><option>2016</option><option>2015</option><option>2014</option>
+                        <option>2013</option><option>2012</option><option>2011</option><option>2010</option>
+                        <option>2009</option><option>2008</option><option>2007</option><option>2006</option>
+                        <option>2005</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>📊 Kilometraje (libre)</label>
+                    <input type="text" id="kilometraje" placeholder="Ej: 45000, 120,500, 1.200.000" required>
+                    <small style="color: #666; display: block; margin-top: 5px;">Puedes escribir números con puntos o sin ellos</small>
+                </div>
+
+                <div class="form-group">
+                    <label>👤 Tu nombre</label>
+                    <input type="text" id="nombre" placeholder="Nombre completo" required>
+                </div>
+
+                <div class="form-group">
+                    <label>📞 Teléfono</label>
+                    <input type="tel" id="telefono" placeholder="Ej: 3001234567" required>
+                </div>
+
+                <div class="form-group">
+                    <label>✉️ Correo electrónico</label>
+                    <input type="email" id="email" placeholder="tucorreo@ejemplo.com" required>
+                </div>
+
+                <button type="submit" class="btn-cotizar">💰 Cotizar mi auto</button>
+            </form>
+
+            <div class="benefits">
+                <div>
+                    <span>⚡</span>
+                    <span>Valoración 24h</span>
+                </div>
+                <div>
+                    <span>💵</span>
+                    <span>Pago inmediato</span>
+                </div>
+                <div>
+                    <span>🔒</span>
+                    <span>Traspasos seguros</span>
+                </div>
+            </div>
+        </div>
+        <footer>
+            C.R DEALERS - Compramos tu auto al mejor precio
+        </footer>
+    </div>
+
+    <script>
+        // CORREO DE LA EMPRESA
+        const CORREO_EMPRESA = "comercialdealerscr@gmail.com";
+        const FORM_SUBMIT_URL = "https://formsubmit.co/ajax/" + CORREO_EMPRESA;
+
+        document.getElementById('sellCarForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const marca = document.getElementById('marca').value;
+            const modelo = document.getElementById('modelo').value;
+            const anio = document.getElementById('anio').value;
+            let kilometraje = document.getElementById('kilometraje').value;
+            const nombre = document.getElementById('nombre').value;
+            const telefono = document.getElementById('telefono').value;
+            const email = document.getElementById('email').value;
+
+            if(!marca || !modelo || !anio || !kilometraje || !nombre || !telefono || !email) {
+                mostrarMensaje('errorMessage', '❌ Por favor completa todos los campos');
+                return;
+            }
+
+            if(anio < 2005 || anio > 2025) {
+                mostrarMensaje('errorMessage', '❌ Solo aceptamos autos desde el año 2005 en adelante');
+                return;
+            }
+
+            // Limpiar kilometraje (remover puntos, espacios, etc.) pero mantener el valor legible
+            const kilometrajeOriginal = kilometraje;
+            // Para mostrar en el correo, mantenemos el formato original del usuario
+
+            const btn = document.querySelector('.btn-cotizar');
+            const btnText = btn.innerHTML;
+            btn.innerHTML = '⏳ Enviando...';
+            btn.disabled = true;
+            mostrarMensaje('loadingMessage', '');
+
+            const asunto = `NUEVA COTIZACIÓN - ${marca} ${modelo} ${anio}`;
+            const cuerpo = `
+📋 SOLICITUD DE VALORACIÓN - C.R DEALERS
+
+🚗 DATOS DEL VEHÍCULO:
+━━━━━━━━━━━━━━━━━━━━━━
+• Marca: ${marca}
+• Modelo: ${modelo}
+• Año: ${anio}
+• Kilometraje: ${kilometrajeOriginal} km
+
+👤 DATOS DEL CLIENTE:
+━━━━━━━━━━━━━━━━━━━━━━
+• Nombre: ${nombre}
+• Teléfono: ${telefono}
+• Correo: ${email}
+
+📅 Fecha de solicitud: ${new Date().toLocaleString()}
+
+---
+Este mensaje fue enviado desde el formulario "Compramos tu carro" de C.R DEALERS
+            `;
+
+            try {
+                const response = await fetch(FORM_SUBMIT_URL, {
+                    method: "POST",
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: nombre,
+                        email: email,
+                        phone: telefono,
+                        subject: asunto,
+                        message: cuerpo,
+                        _captcha: false,
+                        _template: "table"
+                    })
+                });
+
+                if(response.ok) {
+                    mostrarMensaje('successMessage', '✅ ¡Solicitud enviada con éxito! Un asesor de C.R DEALERS te contactará en las próximas 24 horas.');
+                    document.getElementById('sellCarForm').reset();
+                } else {
+                    throw new Error('Error en el envío');
+                }
+                
+            } catch(error) {
+                window.location.href = `mailto:${CORREO_EMPRESA}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+                mostrarMensaje('successMessage', '✅ Abriendo tu correo. Solo presiona enviar y listo.');
+                document.getElementById('sellCarForm').reset();
+            } finally {
+                btn.innerHTML = btnText;
+                btn.disabled = false;
+                setTimeout(() => {
+                    document.getElementById('loadingMessage').style.display = 'none';
+                }, 1000);
+            }
+        });
+
+        function mostrarMensaje(id, texto) {
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('loadingMessage').style.display = 'none';
+            
+            const msg = document.getElementById(id);
+            if(texto) msg.textContent = texto;
+            msg.style.display = 'block';
+            
+            if(id !== 'loadingMessage') {
+                setTimeout(() => {
+                    msg.style.display = 'none';
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
